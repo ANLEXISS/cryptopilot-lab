@@ -115,4 +115,6 @@ This project is for education and software experimentation. It is not financial 
 
 ## License
 
-MIT
+Original CryptoPilot Lab code is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use, compensated professional use, and use intended to provide a commercial advantage require a separate license from the copyright holder.
+
+Third-party packages remain governed by their own licenses. The initial public revision was released under MIT; that historical grant remains valid for that revision and cannot be revoked retroactively.

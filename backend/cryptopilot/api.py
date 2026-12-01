@@ -12,6 +12,7 @@ from cryptopilot.models import (
     PaperOrder,
     PaperOrderRequest,
     PaperPortfolio,
+    PaperSnapshot,
     SafetyStatus,
     Ticker,
     TradingMode,
@@ -71,6 +72,14 @@ async def ohlcv(
 @router.get("/paper/portfolio", response_model=PaperPortfolio, tags=["paper trading"])
 async def paper_portfolio(request: Request) -> PaperPortfolio:
     return await request.app.state.paper_broker.portfolio()
+
+
+@router.get("/paper/history", response_model=list[PaperSnapshot], tags=["paper trading"])
+async def paper_history(
+    request: Request,
+    limit: int = Query(default=50, ge=1, le=500),
+) -> list[PaperSnapshot]:
+    return await request.app.state.paper_broker.history(limit=limit)
 
 
 @router.post(

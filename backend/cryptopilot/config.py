@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     request_timeout_ms: int = Field(default=10_000, ge=1_000, le=30_000)
     paper_starting_balance: float = Field(default=10_000, gt=0)
     max_paper_order_value: float = Field(default=2_500, gt=0)
+    paper_database_path: str = "runtime/cryptopilot.sqlite3"
     live_trading: bool = False
 
     @field_validator("allowed_origins", mode="before")

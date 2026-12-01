@@ -25,6 +25,7 @@ def create_app(
         app.state.paper_broker = paper_broker or PaperBroker(
             config.paper_starting_balance,
             config.max_paper_order_value,
+            database_path=config.paper_database_path,
         )
         yield
 

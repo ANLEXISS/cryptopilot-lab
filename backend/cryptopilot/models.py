@@ -97,3 +97,11 @@ class PaperPortfolio(BaseModel):
     positions: list[Position]
     orders: list[PaperOrder]
     realized_pnl: float = 0
+
+
+class PaperSnapshot(BaseModel):
+    recorded_at: datetime
+    event: str
+    cash: float
+    positions: list[Position]
+    realized_pnl: float = 0

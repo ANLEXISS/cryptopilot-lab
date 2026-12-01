@@ -10,6 +10,7 @@ CryptoPilot Lab is a safe, exchange-agnostic crypto market dashboard. It reads p
 - Shows a curated list of popular exchanges, with the full CCXT catalogue available through the API.
 - Simulates buy and sell orders against live public prices.
 - Enforces a per-order paper limit and an available-cash check.
+- Persists the simulated portfolio and its mutation history in local SQLite.
 - Exposes OpenAPI documentation through FastAPI.
 - Includes a small responsive React dashboard.
 
@@ -19,7 +20,7 @@ CryptoPilot Lab is a safe, exchange-agnostic crypto market dashboard. It reads p
 - Read balances, trades or private account data.
 - Accept exchange API keys.
 - Claim that a strategy is profitable.
-- Persist the paper portfolio after an API restart in this release.
+- Provide multi-user accounts or synchronize portfolios between machines.
 
 ## Architecture
 
@@ -31,7 +32,7 @@ FastAPI /api/v1
       |----------------------|
       v                      v
 public market adapter     paper broker
-(CCXT, no credentials)    (local memory only)
+(CCXT, no credentials)    (local SQLite, paper only)
       |
       v
 public exchange endpoints
@@ -76,6 +77,7 @@ Open `http://127.0.0.1:5173`.
 | `GET` | `/api/v1/markets/ticker` | Normalized public ticker |
 | `GET` | `/api/v1/markets/ohlcv` | Normalized candles |
 | `GET` | `/api/v1/paper/portfolio` | Simulated cash, positions and orders |
+| `GET` | `/api/v1/paper/history` | Local portfolio mutation history |
 | `POST` | `/api/v1/paper/orders` | Simulated spot order |
 | `POST` | `/api/v1/paper/reset` | Reset the simulated portfolio |
 
@@ -93,7 +95,8 @@ ruff check backend tests
 cd frontend && npm run build
 ```
 
-Tests use a fake market provider. They never contact an exchange and never place an order.
+Tests use fake market providers and a simulated CCXT client. They exercise
+normalization and persistence without contacting an exchange or placing an order.
 
 ## Security before publishing
 
@@ -103,7 +106,6 @@ See [SECURITY.md](SECURITY.md) for reporting and operational guidance.
 
 ## Roadmap
 
-- Persist paper portfolios in SQLite.
 - Add deterministic backtesting with fees and slippage.
 - Add WebSocket price streaming behind the same read-only boundary.
 - Add strategy plug-ins that emit signals, never direct orders.

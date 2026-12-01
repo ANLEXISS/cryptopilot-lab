@@ -1,0 +1,34 @@
+# Secrets and legacy local deployment files
+.env
+.env.*
+!.env.example
+data/
+bin/
+myapp.wsgi
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+*.egg-info/
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.vinext/
+frontend/dist/
+frontend/.wrangler/
+frontend/*.tsbuildinfo
+
+# Local runtime data
+runtime/
+*.db
+*.sqlite*
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
